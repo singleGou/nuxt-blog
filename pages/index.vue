@@ -16,7 +16,7 @@ const { data: allPosts } = await useAsyncData(
 );
 
 const posts = computed(() => allPosts.value?.filter((post) => !post.draft) ?? []);
-const recentPosts = computed(() => posts.value.slice(0, 3));
+const featuredPosts = computed(() => posts.value.filter((post) => post.featured).slice(0, 3));
 const categoryCounts = computed(() => {
   const counts: Record<string, number> = {};
   for (const post of posts.value) {
@@ -54,7 +54,7 @@ function hideOnError(event: Event) {
     <section class="home-hero relative overflow-hidden bg-forest-dark">
       <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-forest via-forest-dark to-forest/70" />
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(255,255,255,0.1),_transparent_65%)]" />
-      <div class="relative mx-auto max-w-6xl px-4 py-9 sm:px-6 md:py-11">
+      <div class="relative mx-auto max-w-6xl px-4 py-9 sm:px-6 md:flex md:items-end md:justify-between md:gap-8 md:py-11">
         <div>
           <p class="mb-3 text-[10px] font-medium tracking-[0.35em] text-cream/65">
             自然 · 技术 · 生活
@@ -66,24 +66,28 @@ function hideOnError(event: Event) {
             记录代码里的探索，也收藏生活中的发现。
           </p>
         </div>
+        <a
+          href="#explore-topics"
+          class="mt-6 inline-flex min-h-11 shrink-0 items-center justify-center gap-2.5 rounded-none bg-forest-mist/25 px-4 font-serif text-base font-medium tracking-widest text-cream/90 transition-colors hover:bg-forest-mist/35 hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cream active:bg-forest-mist/45 md:mt-0 md:mb-2 md:w-42"
+        >
+          探索主题
+          <UIcon name="i-heroicons-arrow-down" class="size-3.5 shrink-0 text-cream/70" aria-hidden="true" />
+        </a>
       </div>
     </section>
 
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
-      <section id="recent-posts" class="scroll-mt-24 pb-7 pt-9 md:pb-8 md:pt-10" aria-labelledby="recent-heading">
+      <section id="recent-posts" class="scroll-mt-24 pb-7 pt-9 md:pb-8 md:pt-10" aria-labelledby="featured-heading">
         <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p class="mb-2 text-[10px] tracking-[0.26em] text-forest/70 uppercase dark:text-forest-mist">Latest notes</p>
-            <h2 id="recent-heading" class="font-serif text-2xl font-bold text-ink sm:text-3xl dark:text-cream">最近写下的</h2>
-          </div>
+          <h2 id="featured-heading" class="font-serif text-2xl font-bold text-ink sm:text-3xl dark:text-cream">精选内容</h2>
           <NuxtLink to="/search" class="inline-flex items-center gap-3 py-1 text-xs text-stone-500 transition-colors hover:text-forest dark:text-stone-400 dark:hover:text-forest-mist">
             搜索全部 {{ posts.length }} 篇文章 <span aria-hidden="true">↗</span>
           </NuxtLink>
         </div>
 
-        <div v-if="recentPosts.length" class="grid gap-6 md:grid-cols-3">
+        <div v-if="featuredPosts.length" class="grid gap-6 md:grid-cols-3">
           <NuxtLink
-            v-for="post in recentPosts"
+            v-for="post in featuredPosts"
             :key="post.path"
             :to="post.path"
             class="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-photo dark:border-stone-800 dark:bg-stone-900 dark:hover:border-forest-mist/50"
@@ -105,8 +109,8 @@ function hideOnError(event: Event) {
           </NuxtLink>
         </div>
         <div v-else class="rounded-2xl border border-dashed border-stone-300 px-6 py-12 text-center dark:border-stone-700">
-          <h3 class="font-serif text-xl text-ink dark:text-cream">故事正在准备中</h3>
-          <p class="mt-3 text-sm text-stone-500 dark:text-stone-400">暂时还没有发布的文章，可以先看看下面的主题。</p>
+          <h3 class="font-serif text-xl text-ink dark:text-cream">精选内容正在准备中</h3>
+          <p class="mt-3 text-sm text-stone-500 dark:text-stone-400">可以先看看下面的主题。</p>
         </div>
       </section>
 

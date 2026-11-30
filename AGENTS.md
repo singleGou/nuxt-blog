@@ -10,7 +10,19 @@ pnpm generate       # static site export
 pnpm preview        # preview production build
 ```
 
-No test, lint, or typecheck package scripts exist. Use the model/data check below and production build; do not start an automatic browser preview (user preference).
+No test, lint, or typecheck package scripts exist.
+
+## 设计迭代与验收
+
+- 样式迭代阶段只做用户要求的改动。等用户要求测试或验收时，再按需运行测试、类型检查、HTTP 冒烟检查或生产构建。
+- 验收时运行下文与改动相关的检查和生产构建。如果开发服务正在运行，将 `NUXT_BUILD_DIR` 指向 `.cache/` 下的独立目录，避免构建覆盖开发服务使用的 `.nuxt/` 文件。
+- 仅在用户明确要求时打开浏览器预览。
+
+## 首页设计偏好
+
+- 视觉调整限于用户指定的元素。调整首页主题入口时，保留首屏原有的深绿背景、标题和整体布局。
+- 「探索主题」在桌面端放在首屏右下角，手机端放在首屏文案下方。按钮采用直角、低饱和雾绿底色、米白衬线字和细下箭头，点击跳到 `#explore-topics`。
+- 首页第一排通过文章 Frontmatter 中已有的 `featured` 字段固定精选内容。在用户要求更换封面前沿用现图，换图时使用用户提供的本人实拍照片。
 
 ## Project structure
 
