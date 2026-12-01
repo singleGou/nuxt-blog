@@ -23,15 +23,7 @@ const formattedDate = computed(() => {
   >
     <!-- Cover image -->
     <div v-if="post.cover" class="aspect-video overflow-hidden bg-stone-100 dark:bg-stone-800">
-      <img
-        v-if="post.experience"
-        :src="post.cover"
-        alt=""
-        loading="lazy"
-        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-      />
       <NuxtImg
-        v-else
         :src="post.cover"
         :alt="post.title"
         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -54,18 +46,6 @@ const formattedDate = computed(() => {
       <p v-if="post.description" class="text-sm text-stone-500 dark:text-stone-400 line-clamp-2 leading-relaxed">
         {{ post.description }}
       </p>
-
-      <!-- Tags -->
-      <div v-if="post.tags?.length" class="flex flex-wrap gap-1.5 mt-4">
-        <span
-          v-for="tag in post.tags.slice(0, 3)"
-          :key="tag"
-          class="px-2 py-0.5 bg-stone-100 dark:bg-stone-800 text-stone-500 dark:text-stone-400 rounded text-xs"
-        >
-          #{{ tag }}
-        </span>
-      </div>
-      <p v-if="post.experience" class="mt-4 text-xs font-medium text-forest dark:text-forest-mist">交互作品 · 进入体验 →</p>
     </div>
   </NuxtLink>
 </template>

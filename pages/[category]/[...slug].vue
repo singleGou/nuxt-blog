@@ -32,6 +32,8 @@ const topic = computed(() => post.value && post.value.category !== 'recipes'
   ? getTopicBySlug(post.value.category, post.value.topic)
   : undefined)
 
+const sections = computed(() => post.value?.body.toc?.links ?? [])
+
 const formattedDate = computed(() => {
   if (!post.value?.date) return ''
   return new Date(post.value.date).toLocaleDateString('zh-CN', {
@@ -90,7 +92,7 @@ useSeoMeta({
       <div class="flex items-center gap-3 mb-4">
         <span
           v-if="category"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium bg-forest text-white dark:bg-[#b9d0ba] dark:text-forest-dark"
         >
           <UIcon :name="category.icon" class="size-4" />
           {{ category.name }}
@@ -99,7 +101,7 @@ useSeoMeta({
       </div>
 
       <!-- Title -->
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-white leading-tight mb-4">
+      <h1 class="text-balance text-3xl sm:text-4xl font-extrabold text-stone-900 dark:text-white leading-tight mb-4">
         {{ post.title }}
       </h1>
 
@@ -113,7 +115,7 @@ useSeoMeta({
         <button
           v-for="tag in post.tags"
           :key="tag"
-          class="px-2.5 py-1 bg-stone-100 dark:bg-stone-800 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 text-stone-500 dark:text-stone-400 hover:text-emerald-700 dark:hover:text-emerald-300 rounded-lg text-sm transition-colors"
+          class="px-2.5 py-1 border border-[#adbda9] bg-[#e1e8dc] text-forest-dark hover:border-forest hover:bg-[#ceddc9] dark:border-[#64806a] dark:bg-[#2f4134] dark:text-[#e0ebdb] dark:hover:bg-[#405747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current rounded-lg text-sm transition-colors"
           @click="goToTag(tag)"
         >
           #{{ tag }}
@@ -124,11 +126,23 @@ useSeoMeta({
     <!-- Divider -->
     <hr class="border-stone-200 dark:border-stone-800 mb-10" />
 
-    <!-- Content -->
-    <article class="prose max-w-none">
-      <ContentRenderer :value="post" />
-    </article>
-
+    <div class="relative">
+      <aside v-if="sections.length >= 3 || sections.some(section => section.children?.length)" class="article-contents">
+        <nav aria-label="文章目录">
+          <details class="min-[1440px]:hidden mb-6">
+            <summary class="cursor-pointer font-medium text-forest dark:text-forest-mist">本文目录</summary>
+            <ArticleTocLinks :links="sections" class="mt-3 space-y-2" />
+          </details>
+          <div class="hidden min-[1440px]:block">
+            <p class="mb-3 font-semibold">本文目录</p>
+            <ArticleTocLinks :links="sections" class="space-y-2 border-l border-stone-300 pl-4 dark:border-stone-700" />
+          </div>
+        </nav>
+      </aside>
+      <article class="prose article-body max-w-none">
+        <ContentRenderer :value="post" />
+      </article>
+    </div>
     <!-- Back button -->
     <div class="mt-16 pt-8 border-t border-stone-200 dark:border-stone-800">
       <UButton

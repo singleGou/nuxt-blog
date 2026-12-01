@@ -106,7 +106,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
               }"
             >
               <NuxtLink :to="'/' + cat.slug" class="py-2 pl-4 pr-2" @click="closeMenu">{{ cat.name }}</NuxtLink>
-              <button v-if="topicMap[cat.slug]?.length" :id="'nav-toggle-' + cat.slug" type="button" class="py-2 pr-3 pl-1" :aria-label="'展开' + cat.name + '主题'" :aria-expanded="openCategory === cat.slug" :aria-controls="'nav-topics-' + cat.slug" @click="toggleCategory(cat.slug)">
+              <button v-if="topicMap[cat.slug]?.length" :id="'nav-toggle-' + cat.slug" type="button" class="inline-flex self-stretch items-center justify-center py-2 pr-4" :aria-label="'展开' + cat.name + '主题'" :aria-expanded="openCategory === cat.slug" :aria-controls="'nav-topics-' + cat.slug" @click="toggleCategory(cat.slug)">
                 <UIcon name="i-heroicons-chevron-down" class="size-4 transition-transform duration-150" :class="{ 'rotate-180': openCategory === cat.slug }" />
               </button>
             </div>

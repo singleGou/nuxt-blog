@@ -102,3 +102,122 @@
   font-weight: var(--shiki-dark-font-weight, inherit);
   text-decoration: var(--shiki-dark-text-decoration, inherit);
 }
+
+.article-body :is(h1, h2, h3, h4, h5, h6) {
+  position: relative;
+  color: var(--tw-prose-headings);
+  line-height: 1.4;
+  scroll-margin-top: 5rem;
+}
+
+.article-body h1::before { --heading-mark: "#"; }
+.article-body h2::before { --heading-mark: "##"; }
+.article-body h3::before { --heading-mark: "###"; }
+.article-body h4::before { --heading-mark: "####"; }
+.article-body h5::before { --heading-mark: "#####"; }
+.article-body h6::before { --heading-mark: "######"; }
+
+.article-body :is(h1, h2, h3, h4, h5, h6)::before {
+  content: var(--heading-mark);
+  content: var(--heading-mark) / "";
+  position: absolute;
+  inset-inline-end: calc(100% + 0.3em);
+  top: 0;
+  color: var(--color-forest-light);
+  font: inherit;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (hover: hover) {
+  .article-body :is(h1, h2, h3, h4, h5, h6):hover::before {
+    opacity: 1;
+  }
+}
+
+.article-body :is(h1, h2, h3, h4, h5, h6):focus-within::before {
+  opacity: 1;
+}
+
+/* Narrow viewports have no outer gutter for multi-character markers. */
+@media (max-width: 64rem) {
+  .article-body :is(h1, h2, h3, h4, h5, h6)::before {
+    position: static;
+    display: inline-block;
+    margin-inline-end: 0.3em;
+  }
+}
+
+@media (hover: none) {
+  .article-body :is(h1, h2, h3, h4, h5, h6):not(:focus-within)::before {
+    visibility: hidden;
+  }
+}
+
+.dark .article-body :is(h1, h2, h3, h4, h5, h6)::before {
+  color: var(--color-forest-mist);
+}
+
+.article-body h1 { font-size: 2rem; font-weight: 800; }
+.article-body h2 {
+  margin-block: 2.5rem 1rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 750;
+}
+.article-body h3 {
+  margin-block: 1.75rem 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 650;
+}
+.article-body h4 { margin-block: 1.4rem 0.5rem; font-size: 1.125rem; font-weight: 700; color: var(--color-forest); }
+.article-body h5 { margin-block: 1.2rem 0.4rem; font-size: 1rem; font-weight: 700; }
+.article-body h6 { margin-block: 1rem 0.3rem; font-size: 0.9375rem; font-weight: 600; color: var(--color-stone-600); }
+.dark .article-body h4 { color: var(--color-forest-mist); }
+.dark .article-body h6 { color: var(--color-stone-400); }
+
+.article-body :is(h1, h2, h3, h4, h5, h6) a {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.article-body :is(h1, h2, h3, h4, h5, h6) a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.article-body h2,
+.article-body h2 a,
+.article-body h2 a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-forest-mist);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.23em;
+}
+
+.article-contents {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.article-contents a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (min-width: 1440px) {
+  .article-contents {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(100% + 2.5rem);
+    width: 12rem;
+  }
+
+  .article-contents nav {
+    position: sticky;
+    top: 5.5rem;
+    max-height: calc(100vh - 7rem);
+    overflow-y: auto;
+  }
+}

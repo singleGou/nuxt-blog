@@ -21,7 +21,6 @@ export default defineContentConfig({
         ...articleFields,
         category: z.enum(CATEGORY_SLUGS),
         topic: z.enum(TOPIC_SLUGS),
-        experience: z.enum(['brain-atlas']).optional(),
       }),
     }),
     archives: defineCollection({

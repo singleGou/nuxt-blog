@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import test from 'node:test'
 import ts from 'typescript'
@@ -54,6 +54,9 @@ test('active articles each declare one topic belonging to their category', () =>
       checked++
     }
   }
-  for (const category of ['frontend', 'web-3d', 'ai', 'backend']) visit(new URL(category + '/', contentRoot), category)
+  for (const category of ['frontend', 'web-3d', 'ai', 'backend']) {
+    const directory = new URL(category + '/', contentRoot)
+    if (existsSync(directory)) visit(directory, category)
+  }
   assert.ok(checked >= 5)
 })

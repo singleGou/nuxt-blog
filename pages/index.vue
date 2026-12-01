@@ -17,22 +17,19 @@ const { data: allPosts } = await useAsyncData(
 
 const posts = computed(() => allPosts.value?.filter((post) => !post.draft) ?? []);
 const featuredPosts = computed(() => posts.value.filter((post) => post.featured).slice(0, 3));
-const categoryCounts = computed(() => {
-  const counts: Record<string, number> = {};
-  for (const post of posts.value) {
-    counts[post.category] = (counts[post.category] ?? 0) + 1;
-  }
-  return counts;
-});
 
 const categoryImages = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category.cover]));
+const featuredCovers: Partial<Record<string, string>> = {
+  "/ai/intro-to-llms": "/images/snowy-peak-forest.webp",
+  "/frontend/vue3-composition-api": "/images/sunlit-tree-vines.webp",
+};
 
 function categoryName(slug: string) {
   return CATEGORIES.find((category) => category.slug === slug)?.name ?? slug;
 }
 
-function postCover(post: PostsCollectionItem) {
-  return post.cover || categoryImages[post.category] || "/images/frontend.png";
+function featuredCover(post: PostsCollectionItem) {
+  return featuredCovers[post.path] || post.cover || categoryImages[post.category] || "/images/frontend.png";
 }
 
 function formatDate(date: string) {
@@ -93,17 +90,18 @@ function hideOnError(event: Event) {
             class="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-photo dark:border-stone-800 dark:bg-stone-900 dark:hover:border-forest-mist/50"
           >
             <div class="relative aspect-[16/8] overflow-hidden bg-gradient-to-br from-forest-dark to-forest">
-              <img :src="postCover(post)" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-              <span class="absolute bottom-3 left-4 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[10px] text-white backdrop-blur-sm">{{ categoryName(post.category) }}</span>
+              <img :src="featuredCover(post)" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />
             </div>
             <div class="flex flex-1 flex-col p-5">
-              <time :datetime="post.date" class="text-[10px] tracking-wide text-stone-500 dark:text-stone-400">{{ formatDate(post.date) }}</time>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+                <span class="text-forest dark:text-forest-mist">{{ categoryName(post.category) }}</span>
+                <span aria-hidden="true">·</span>
+                <time :datetime="post.date">{{ formatDate(post.date) }}</time>
+              </div>
               <h3 class="mt-2 font-serif text-lg font-bold leading-relaxed text-ink transition-colors group-hover:text-forest dark:text-cream dark:group-hover:text-forest-mist">{{ post.title }}</h3>
               <p v-if="post.description" class="mt-2 line-clamp-2 text-xs leading-6 text-stone-500 dark:text-stone-400">{{ post.description }}</p>
-              <div class="mt-auto flex items-center justify-between gap-3 pt-5 text-[10px]">
-                <span class="truncate text-stone-400 dark:text-stone-500">{{ post.tags?.slice(0, 2).map((tag) => "#" + tag).join("  ") }}</span>
-                <span class="shrink-0 text-forest dark:text-forest-mist">{{ post.experience ? '进入体验' : '阅读全文' }} <span class="ml-1" aria-hidden="true">→</span></span>
+              <div class="mt-auto pt-5 text-right text-xs text-forest dark:text-forest-mist">
+                阅读全文 <span class="ml-1" aria-hidden="true">→</span>
               </div>
             </div>
           </NuxtLink>
@@ -115,17 +113,11 @@ function hideOnError(event: Event) {
       </section>
 
       <section id="explore-topics" class="scroll-mt-24 border-t border-stone-200/80 pb-9 pt-7 md:pb-11 md:pt-8 dark:border-stone-800" aria-labelledby="topics-heading">
-        <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="mb-2 text-[10px] tracking-[0.26em] text-forest/70 uppercase dark:text-forest-mist">Explore by topic</p>
-            <h2 id="topics-heading" class="font-serif text-2xl font-bold text-ink sm:text-3xl dark:text-cream">探索主题</h2>
-          </div>
-          <p class="text-xs leading-6 text-stone-500 dark:text-stone-400">从界面与三维交互，到 AI 应用与服务端实践。</p>
-        </div>
+        <h2 id="topics-heading" class="mb-6 font-serif text-2xl font-bold text-ink sm:text-3xl dark:text-cream">探索主题</h2>
 
         <div class="grid grid-cols-1 gap-4 min-[480px]:grid-cols-2">
           <NuxtLink
-            v-for="(category, index) in CATEGORIES"
+            v-for="category in CATEGORIES"
             :key="category.slug"
             :to="'/' + category.slug"
             class="group relative overflow-hidden rounded-2xl bg-forest-dark shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-photo"
@@ -135,11 +127,10 @@ function hideOnError(event: Event) {
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
             </div>
             <div class="absolute inset-0 flex flex-col justify-end p-5">
-              <div class="mb-2 flex items-center justify-between text-[10px] text-white/65">
-                <span class="tracking-[0.2em]">0{{ index + 1 }} / {{ categoryCounts[category.slug] ?? 0 }} 篇内容</span>
-                <span class="text-base transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-serif text-xl font-bold text-white">{{ category.name }}</h3>
+                <span class="text-base text-white/75 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true">↗</span>
               </div>
-              <h3 class="font-serif text-xl font-bold text-white">{{ category.name }}</h3>
               <p class="mt-2 line-clamp-1 text-xs leading-5 text-white/75">{{ category.description }}</p>
             </div>
           </NuxtLink>

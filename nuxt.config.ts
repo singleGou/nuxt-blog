@@ -25,6 +25,7 @@ export default defineNuxtConfig({
   content: {
     build: {
       markdown: {
+        toc: { depth: 6 },
         highlight: {
           theme: {
             default: 'github-light',
