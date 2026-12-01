@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { queryCollection } from '#imports'
 import { getTopicBySlug, getTopicPath } from '~/composables/useTopics'
 import { useCategories } from '~/composables/useCategories'
 

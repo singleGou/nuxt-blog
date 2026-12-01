@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { queryCollection } from '#imports'
 import { CATEGORIES } from "~/composables/useCategories";
 import { getAvailableTopics, getTopicPath } from "~/composables/useTopics";
 import type { PostsCollectionItem } from "@nuxt/content";

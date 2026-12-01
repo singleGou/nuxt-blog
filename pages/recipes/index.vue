@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { queryCollection } from '#imports'
 useSeoMeta({ title: '旧文归档 - HYY Blog', description: '保留分类调整前的生活文章与原有链接。' })
 const { data: archives } = await useAsyncData('legacy-archives', () =>
   queryCollection('archives').order('date', 'DESC').all(),

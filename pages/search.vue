@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { queryCollection } from '#imports'
 import type { PostsCollectionItem } from '@nuxt/content'
 
 useSeoMeta({

@@ -50,7 +50,7 @@ No test, lint, or typecheck package scripts exist.
 ## Config quirks
 
 - **`nuxt.config.ts`**: `ui: { fonts: false }` — fonts are not auto-managed by Nuxt UI. `colorMode.classSuffix: ''` — dark mode uses bare `dark:` prefix (no suffix like `-dark`).
-- **`app.config.ts`**: Primary = `emerald`, Neutral = `stone`. These drive all `UButton`/`UIcon` color variants.
+- Nuxt UI 的中性色在 app.config.ts 配置，实际主色由 assets/css/main.css 的 --ui-primary 按深浅模式设置。
 - **`tsconfig.json`**: Extends auto-generated `.nuxt/tsconfig.json`. Do not edit directly.
 - **`postinstall` script** (`nuxt prepare`): Generates `.nuxt/tsconfig.json` and type stubs. Required before type-aware tooling works.
 
@@ -59,7 +59,7 @@ No test, lint, or typecheck package scripts exist.
 - Add `.md` files under `content/<category>/`. Active post frontmatter requires `title`, `date`, `category`, and `topic`; optional fields include `description`, `tags`, `cover`, `draft`, `featured`. Choose one topic belonging to the selected category. Legacy archive posts do not require topics.
 - Read `docs/content-organization.md` for topic slugs and authoring examples. Run `node --test tests/topics.test.mjs` to validate metadata and topic visibility; route checks include topics and combined tag filtering.
 - The SQLite content database lives in `.data/content/contents.sqlite` (gitignored). Run `pnpm dev` or `pnpm build` to rebuild it.
-- Image paths in `cover` are resolved by `@nuxt/image` — use public paths or remote URLs.
+- 文章 cover 用于列表卡片和分享预览。首页专用封面在 pages/index.vue 配置，详情页的插图写在对应的正文段落。
 - Legacy `/fullstack/**` routes redirect to `/backend/**`; update internal content links when moving articles.
 
 ## Dependencies to know about
