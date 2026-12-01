@@ -26,6 +26,7 @@ const topicImages = {
 } as Record<string, string>;
 
 const featuredCovers: Partial<Record<string, string>> = {
+  "/web-3d/web-3d-fundamentals": "/images/xiamen-waterfront.jpg",
   "/ai/intro-to-llms": "/images/snowy-peak-forest.webp",
   "/frontend/vue3-composition-api": "/images/sunlit-tree-vines.webp",
 };

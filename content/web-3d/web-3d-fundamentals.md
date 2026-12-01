@@ -5,7 +5,6 @@ date: "2026-12-01"
 category: "web-3d"
 topic: "graphics-basics"
 featured: true
-cover: "/images/xiamen-waterfront.jpg"
 tags: ["Three.js", "WebGL", "三维图形"]
 ---
 
