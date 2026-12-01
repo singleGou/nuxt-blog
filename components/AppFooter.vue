@@ -25,7 +25,7 @@ const year = new Date().getFullYear()
             <li v-for="cat in CATEGORIES" :key="cat.slug">
               <NuxtLink
                 :to="`/${cat.slug}`"
-                class="text-sm text-stone-500 dark:text-stone-400 hover:text-forest focus-visible:text-forest dark:hover:text-forest-mist dark:focus-visible:text-forest-mist transition-colors"
+                class="text-sm text-stone-500 dark:text-stone-400 footer-link transition-colors"
               >
                 {{ cat.name }}
               </NuxtLink>
@@ -38,12 +38,12 @@ const year = new Date().getFullYear()
           <h3 class="font-semibold text-sm text-stone-900 dark:text-white mb-3 uppercase tracking-wider">链接</h3>
           <ul class="space-y-2">
             <li>
-              <NuxtLink to="/about" class="text-sm text-stone-500 dark:text-stone-400 hover:text-forest focus-visible:text-forest dark:hover:text-forest-mist dark:focus-visible:text-forest-mist transition-colors">
+              <NuxtLink to="/about" class="text-sm text-stone-500 dark:text-stone-400 footer-link transition-colors">
                 关于我
               </NuxtLink>
             </li>
             <li>
-              <NuxtLink to="/search" class="text-sm text-stone-500 dark:text-stone-400 hover:text-forest focus-visible:text-forest dark:hover:text-forest-mist dark:focus-visible:text-forest-mist transition-colors">
+              <NuxtLink to="/search" class="text-sm text-stone-500 dark:text-stone-400 footer-link transition-colors">
                 搜索
               </NuxtLink>
             </li>
@@ -59,3 +59,9 @@ const year = new Date().getFullYear()
     </div>
   </footer>
 </template>
+
+<style scoped>
+.footer-link:is(:hover, :focus-visible) {
+  color: var(--ui-primary);
+}
+</style>

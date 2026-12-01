@@ -35,18 +35,5 @@ useSeoMeta({
       </p>
     </div>
 
-    <!-- Tech stack badges -->
-    <div class="mt-10">
-      <h3 class="text-sm font-semibold text-stone-900 dark:text-white uppercase tracking-wider mb-4">技能标签</h3>
-      <div class="flex flex-wrap gap-2">
-        <span
-          v-for="skill in ['Vue.js', 'Nuxt.js', 'TypeScript', 'JavaScript', 'Python', 'Node.js', 'Tailwind CSS', 'SQL', 'AI/LLM']"
-          :key="skill"
-          class="px-3 py-1.5 tag-chip rounded-full text-sm font-medium"
-        >
-          {{ skill }}
-        </span>
-      </div>
-    </div>
   </div>
 </template>

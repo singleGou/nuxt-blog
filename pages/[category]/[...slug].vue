@@ -34,6 +34,21 @@ const topic = computed(() => post.value && post.value.category !== 'recipes'
 
 const sections = computed(() => post.value?.body.toc?.links ?? [])
 
+const wideDirectory = ref(false)
+let directoryViewport: MediaQueryList | undefined
+
+function updateDirectoryViewport() {
+  wideDirectory.value = directoryViewport?.matches ?? false
+}
+
+onMounted(() => {
+  directoryViewport = window.matchMedia('(min-width: 1440px)')
+  updateDirectoryViewport()
+  directoryViewport.addEventListener('change', updateDirectoryViewport)
+})
+
+onBeforeUnmount(() => directoryViewport?.removeEventListener('change', updateDirectoryViewport))
+
 const formattedDate = computed(() => {
   if (!post.value?.date) return ''
   return new Date(post.value.date).toLocaleDateString('zh-CN', {
@@ -60,31 +75,22 @@ useSeoMeta({
   <div v-if="post" class="max-w-4xl mx-auto px-4 sm:px-6 py-10">
     <!-- Breadcrumb -->
     <nav class="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400 mb-8">
-      <NuxtLink to="/" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">首页</NuxtLink>
+      <NuxtLink to="/" class="hover:text-forest dark:hover:text-forest-mist transition-colors">首页</NuxtLink>
       <UIcon name="i-heroicons-chevron-right" class="size-4 shrink-0" />
       <NuxtLink
         v-if="category"
         :to="`/${categorySlug}`"
-        class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+        class="hover:text-forest dark:hover:text-forest-mist transition-colors"
       >
         {{ category.name }}
       </NuxtLink>
       <UIcon name="i-heroicons-chevron-right" class="size-4 shrink-0" />
       <template v-if="topic">
-        <NuxtLink :to="getTopicPath(categorySlug, topic.slug)" class="hover:text-emerald-600 dark:hover:text-emerald-400">{{ topic.name }}</NuxtLink>
+        <NuxtLink :to="getTopicPath(categorySlug, topic.slug)" class="hover:text-forest dark:hover:text-forest-mist">{{ topic.name }}</NuxtLink>
         <UIcon name="i-heroicons-chevron-right" class="size-4 shrink-0" />
       </template>
       <span class="text-stone-900 dark:text-white font-medium truncate">{{ post.title }}</span>
     </nav>
-
-    <!-- Cover image -->
-    <div v-if="post.cover" class="rounded-2xl overflow-hidden mb-8 aspect-video">
-      <NuxtImg
-        :src="post.cover"
-        :alt="post.title"
-        class="w-full h-full object-cover"
-      />
-    </div>
 
     <!-- Article header -->
     <header class="mb-10">
@@ -129,14 +135,11 @@ useSeoMeta({
     <div class="relative">
       <aside v-if="sections.length >= 3 || sections.some(section => section.children?.length)" class="article-contents">
         <nav aria-label="文章目录">
-          <details class="min-[1440px]:hidden mb-6">
-            <summary class="cursor-pointer font-medium text-forest dark:text-forest-mist">本文目录</summary>
-            <ArticleTocLinks :links="sections" class="mt-3 space-y-2" />
+          <p v-if="wideDirectory" class="font-semibold">本文目录</p>
+          <details :open="wideDirectory" class="mb-6">
+            <summary v-show="!wideDirectory" class="cursor-pointer font-medium text-forest dark:text-forest-mist">本文目录</summary>
+            <ArticleTocLinks :links="sections" class="mt-3 space-y-2 min-[1440px]:border-s min-[1440px]:border-stone-300 min-[1440px]:ps-4 dark:min-[1440px]:border-stone-700" />
           </details>
-          <div class="hidden min-[1440px]:block">
-            <p class="mb-3 font-semibold">本文目录</p>
-            <ArticleTocLinks :links="sections" class="space-y-2 border-l border-stone-300 pl-4 dark:border-stone-700" />
-          </div>
         </nav>
       </aside>
       <article class="prose article-body max-w-none">

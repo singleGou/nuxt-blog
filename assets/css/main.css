@@ -258,3 +258,11 @@ html.dark body {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+:root {
+  --ui-primary: var(--color-forest);
+}
+
+html.dark {
+  --ui-primary: var(--color-forest-mist);
+}
