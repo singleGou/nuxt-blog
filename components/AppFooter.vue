@@ -53,7 +53,7 @@ const year = new Date().getFullYear()
 
       <div class="mt-8 pt-8 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-sm text-stone-400 dark:text-stone-500">
-          &copy; {{ year }} HYY Blog. Built with Nuxt.
+          &copy; {{ year }} HYY Blog.
         </p>
       </div>
     </div>
