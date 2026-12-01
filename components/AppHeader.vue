@@ -76,9 +76,9 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
         <!-- Logo -->
         <NuxtLink
           to="/"
-          class="flex items-center hover:opacity-80 transition-opacity"
+          class="brand-home flex items-center hover:opacity-80 dark:hover:opacity-100 transition-opacity"
         >
-          <img src="~/assets/images/logo.webp" alt="HYY" class="h-16 w-auto" />
+          <span class="brand-mark relative inline-flex"><img src="~/assets/images/logo.webp" alt="HYY" class="h-16 w-auto" /></span>
           <span class="font-bold text-xl text-stone-900 dark:text-white"
             >Blog</span
           >
@@ -90,7 +90,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
             to="/"
             class="px-4 py-2 rounded-xl text-sm font-semibold tracking-wide transition-all text-stone-600 hover:text-forest hover:bg-forest/5 dark:text-stone-400 dark:hover:text-forest-mist dark:hover:bg-forest/10"
             :class="{
-              'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+              'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
                 route.path === '/',
             }"
           >
@@ -101,7 +101,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
             <div
               class="flex items-center rounded-xl text-sm font-semibold tracking-wide transition-colors text-stone-600 hover:text-forest hover:bg-forest/5 dark:text-stone-400 dark:hover:text-forest-mist dark:hover:bg-forest/10"
               :class="{
-                'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+                'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
                   route.path.startsWith(`/${cat.slug}`),
               }"
             >
@@ -131,7 +131,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
             to="/about"
             class="px-4 py-2 rounded-xl text-sm font-semibold tracking-wide transition-all text-stone-600 hover:text-forest hover:bg-forest/5 dark:text-stone-400 dark:hover:text-forest-mist dark:hover:bg-forest/10"
             :class="{
-              'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+              'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
                 route.path === '/about',
             }"
           >
@@ -204,7 +204,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
           to="/"
           class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-white dark:hover:bg-stone-800"
           :class="{
-            'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+            'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
               route.path === '/',
           }"
           @click="closeMenu"
@@ -217,7 +217,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
             :to="'/' + cat.slug"
             class="flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm font-medium transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-white dark:hover:bg-stone-800"
             :class="{
-              'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+              'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
                 route.path.startsWith(`/${cat.slug}`),
             }"
             @click="closeMenu"
@@ -241,7 +241,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
           to="/about"
           class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all text-stone-600 hover:text-stone-900 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-white dark:hover:bg-stone-800"
           :class="{
-            'text-forest bg-forest/10 dark:text-forest-mist dark:bg-forest/20':
+            'text-forest bg-forest/10 dark:text-cream dark:bg-forest-mist/20 dark:hover:bg-forest-mist/25':
               route.path === '/about',
           }"
           @click="closeMenu"
@@ -252,3 +252,31 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', closeOnOutside
     </Transition>
   </header>
 </template>
+
+<style>
+.dark .brand-mark img {
+  opacity: 0;
+}
+
+.dark .brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #efbd72 25%, #f1d28a 48%, #91d7a0 72%);
+  mask: url("~/assets/images/logo.webp") center / contain no-repeat;
+}
+
+.dark .brand-mark {
+  filter: drop-shadow(0 0 3px rgb(240 192 107 / 50%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dark .brand-mark {
+    animation: brand-light-on 480ms ease-out;
+  }
+
+  @keyframes brand-light-on {
+    from { opacity: 0.65; filter: drop-shadow(0 0 0 transparent); }
+    60% { filter: drop-shadow(0 0 5px rgb(240 192 107 / 65%)); }
+  }
+}</style>

@@ -9,9 +9,7 @@ useSeoMeta({
   <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
     <!-- Avatar & Name -->
     <div class="flex flex-col items-center text-center mb-12">
-      <div class="w-24 h-24 rounded-full bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 text-3xl font-bold mb-4">
-        H
-      </div>
+      <img src="/images/hyy-avatar.jpg" alt="HYY 的头像" width="96" height="96" class="mb-4 size-24 rounded-full object-cover object-[50%_32%]" />
       <h1 class="text-3xl font-extrabold text-stone-900 dark:text-white mb-2">HYY</h1>
       <p class="text-stone-500 dark:text-stone-400 text-lg">全栈开发者 / AI 探索者</p>
     </div>
@@ -44,7 +42,7 @@ useSeoMeta({
         <span
           v-for="skill in ['Vue.js', 'Nuxt.js', 'TypeScript', 'JavaScript', 'Python', 'Node.js', 'Tailwind CSS', 'SQL', 'AI/LLM']"
           :key="skill"
-          class="px-3 py-1.5 bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 rounded-full text-sm font-medium"
+          class="px-3 py-1.5 tag-chip rounded-full text-sm font-medium"
         >
           {{ skill }}
         </span>

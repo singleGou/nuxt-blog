@@ -115,7 +115,7 @@ useSeoMeta({
         <button
           v-for="tag in post.tags"
           :key="tag"
-          class="px-2.5 py-1 border border-[#adbda9] bg-[#e1e8dc] text-forest-dark hover:border-forest hover:bg-[#ceddc9] dark:border-[#64806a] dark:bg-[#2f4134] dark:text-[#e0ebdb] dark:hover:bg-[#405747] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current rounded-lg text-sm transition-colors"
+          class="px-2.5 py-1 tag-chip tag-chip-link rounded-lg text-sm transition-colors"
           @click="goToTag(tag)"
         >
           #{{ tag }}

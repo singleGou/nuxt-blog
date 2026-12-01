@@ -35,7 +35,7 @@ const results = computed(() => {
         v-model="query"
         type="search"
         placeholder="输入关键词..."
-        class="w-full pl-12 pr-4 py-3 text-base bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:focus:ring-emerald-400 text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500"
+        class="w-full pl-12 pr-4 py-3 text-base bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest dark:focus:ring-forest-mist text-stone-900 dark:text-white placeholder:text-stone-400 dark:placeholder:text-stone-500"
         autofocus
       />
     </div>

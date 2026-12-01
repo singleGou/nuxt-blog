@@ -93,7 +93,7 @@ function hideOnError(event: Event) {
             v-for="post in featuredPosts"
             :key="post.path"
             :to="post.path"
-            class="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-photo dark:border-stone-800 dark:bg-stone-900 dark:hover:border-forest-mist/50"
+            class="group flex h-full flex-col overflow-hidden rounded-2xl border border-stone-200/70 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-forest/25 hover:shadow-photo dark:border-white/5 dark:bg-stone-900 dark:hover:border-forest-mist/40"
           >
             <div class="relative aspect-[16/8] overflow-hidden bg-gradient-to-br from-forest-dark to-forest">
               <img :src="featuredCover(post)" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />

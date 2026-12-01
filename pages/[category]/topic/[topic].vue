@@ -48,8 +48,8 @@ useSeoMeta({
       <nav v-if="tags.length" aria-label="主题内技术标签" class="mb-8">
         <p class="mb-3 text-xs font-medium text-stone-500 dark:text-stone-400">技术标签</p>
         <div class="flex flex-wrap gap-2">
-          <NuxtLink :to="topicPath" :aria-current="!tag ? 'page' : undefined" class="rounded-full px-3 py-1.5 text-xs transition-colors" :class="!tag ? 'bg-forest text-white dark:bg-forest-mist dark:text-stone-950' : 'bg-stone-100 text-stone-500 dark:bg-stone-800 dark:text-stone-400'">全部标签</NuxtLink>
-          <NuxtLink v-for="item in tags" :key="item" :to="{ path: topicPath, query: { tag: item } }" :aria-current="tag === item ? 'page' : undefined" class="rounded-full px-3 py-1.5 text-xs transition-colors" :class="tag === item ? 'bg-forest text-white dark:bg-forest-mist dark:text-stone-950' : 'bg-stone-100 text-stone-500 hover:text-forest dark:bg-stone-800 dark:text-stone-400 dark:hover:text-forest-mist'">#{{ item }}</NuxtLink>
+          <NuxtLink :to="topicPath" :aria-current="!tag ? 'page' : undefined" class="rounded-full px-3 py-1.5 text-xs transition-colors" :class="!tag ? 'bg-forest text-white dark:bg-forest-mist dark:text-stone-950' : 'tag-chip tag-chip-link'">全部标签</NuxtLink>
+          <NuxtLink v-for="item in tags" :key="item" :to="{ path: topicPath, query: { tag: item } }" :aria-current="tag === item ? 'page' : undefined" class="rounded-full px-3 py-1.5 text-xs transition-colors" :class="tag === item ? 'bg-forest text-white dark:bg-forest-mist dark:text-stone-950' : 'tag-chip tag-chip-link'">#{{ item }}</NuxtLink>
         </div>
       </nav>
       <div v-if="displayPosts.length" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"><PostCard v-for="post in displayPosts" :key="post.path" :post="post" /></div>

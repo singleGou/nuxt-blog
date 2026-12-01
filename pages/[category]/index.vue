@@ -62,7 +62,7 @@ const allTags = computed(() => {
             v-for="tag in allTags"
             :key="tag"
             :to="`/${categorySlug}/tag/${encodeURIComponent(tag)}`"
-            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-700"
+            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors tag-chip tag-chip-link"
           >
             #{{ tag }}
           </NuxtLink>

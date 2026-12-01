@@ -71,7 +71,7 @@ const displayPosts = computed(() => {
           <div class="flex flex-wrap gap-2">
           <NuxtLink
             :to="`/${categorySlug}`"
-            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-700"
+            class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors tag-chip tag-chip-link"
           >
             全部标签
           </NuxtLink>
@@ -81,8 +81,8 @@ const displayPosts = computed(() => {
             :to="`/${categorySlug}/tag/${encodeURIComponent(tag)}`"
             class="px-3 py-1.5 rounded-full text-sm font-medium transition-colors"
             :class="tag === currentTag
-              ? 'bg-emerald-600 text-white'
-              : 'bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-400 hover:bg-stone-200 dark:hover:bg-stone-700'"
+              ? 'bg-forest text-white dark:bg-forest-mist dark:text-stone-950'
+              : 'tag-chip tag-chip-link'"
           >
             #{{ tag }}
           </NuxtLink>
