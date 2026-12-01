@@ -15,6 +15,16 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  experimental: { payloadExtraction: false },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/'],
+      failOnError: true,
+    },
+  },
+
   routeRules: {
     '/fullstack': { redirect: { to: '/backend', statusCode: 301 } },
     '/fullstack/**': { redirect: { to: '/backend/**', statusCode: 301 } },
