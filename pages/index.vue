@@ -20,14 +20,8 @@ const posts = computed(() => allPosts.value?.filter((post) => !post.draft) ?? []
 const featuredPosts = computed(() => posts.value.filter((post) => post.featured).slice(0, 3));
 
 const categoryImages = Object.fromEntries(CATEGORIES.map((category) => [category.slug, category.cover]));
-const topicImages = {
-  ...categoryImages,
-  "web-3d": "/images/ridge-cyclist.jpg",
-  ai: "/images/mountain-lake-reflection.jpg",
-} as Record<string, string>;
-
 const featuredCovers: Partial<Record<string, string>> = {
-  "/web-3d/web-3d-fundamentals": "/images/xiamen-waterfront.jpg",
+  "/web-3d/web-3d-fundamentals": "/images/layered-danxia-hills.jpg",
   "/ai/intro-to-llms": "/images/snowy-peak-forest.webp",
   "/frontend/vue3-composition-api": "/images/sunlit-tree-vines.webp",
 };
@@ -37,7 +31,7 @@ function categoryName(slug: string) {
 }
 
 function featuredCover(post: PostsCollectionItem) {
-  return featuredCovers[post.path] || post.cover || categoryImages[post.category] || "/images/frontend.png";
+  return featuredCovers[post.path] || post.cover || categoryImages[post.category] || "/images/clouds-over-green-ridges.jpg";
 }
 
 function formatDate(date: string) {
@@ -131,8 +125,8 @@ function hideOnError(event: Event) {
             class="group relative overflow-hidden rounded-2xl bg-forest-dark shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-photo"
           >
             <div class="relative aspect-[16/9] min-h-44 lg:aspect-auto lg:h-[216px]">
-              <img :src="topicImages[category.slug]" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10" />
+              <img :src="categoryImages[category.slug]" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />
+              <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/25 via-30% to-transparent to-60%" />
             </div>
             <div class="absolute inset-0 flex flex-col justify-end p-5">
               <div class="flex items-center justify-between gap-3">

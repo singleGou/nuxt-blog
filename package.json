@@ -5,7 +5,7 @@
   "packageManager": "pnpm@10.33.1",
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev",
+    "dev": "nuxt dev --host 0.0.0.0",
     "generate": "nuxt generate --preset node-server",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
