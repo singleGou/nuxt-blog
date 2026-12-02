@@ -16,17 +16,12 @@ export default defineContentConfig({
   collections: {
     posts: defineCollection({
       type: 'page',
-      source: { include: '**/*.md', exclude: ['recipes/**'] },
+      source: '**/*.md',
       schema: z.object({
         ...articleFields,
         category: z.enum(CATEGORY_SLUGS),
         topic: z.enum(TOPIC_SLUGS),
       }),
-    }),
-    archives: defineCollection({
-      type: 'page',
-      source: { include: 'recipes/**/*.md', prefix: '/recipes' },
-      schema: z.object({ ...articleFields, category: z.literal('recipes') }),
     }),
   },
 })

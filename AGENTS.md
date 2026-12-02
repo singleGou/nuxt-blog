@@ -33,7 +33,7 @@ No test, lint, or typecheck package scripts exist.
 ## Project structure
 
 - `content/` — Markdown posts organized by category slug. Each `.md` file has frontmatter matching the schema in `content.config.ts:5-17`.
-- `content.config.ts` — `posts` 包含前端、Web 3D、AI 和后端文章，取值来自 `CATEGORY_SLUGS`。`archives` 保留 `recipes/**` 及其原有网址。
+- `content.config.ts` — `posts` 包含前端、Web 3D、AI 和后端文章，取值来自 `CATEGORY_SLUGS`。
 - `composables/useCategories.ts` — 定义首页、导航和分类页使用的分类。分类定义与内容 schema 保持一致。
 - `composables/useTopics.ts` — Curated topic definitions beneath each category. Menus use `getAvailableTopics` to expose only topics with published content; technical tags remain separate filters.
 - `pages/` — File-based routing:
@@ -44,7 +44,6 @@ No test, lint, or typecheck package scripts exist.
   - `[category]/topic/[topic].vue` — Topic listing, with optional `?tag=` filtering inside the topic
   - `search.vue` — Client-side full-text search
   - `about.vue` — Static about page
-  - `recipes/index.vue` — Legacy archive landing page, excluded from primary navigation
 - `assets/css/main.css` — Tailwind v4 entry (`@import "tailwindcss"`), custom theme tokens, prose overrides.
 
 ## Config quirks
@@ -56,7 +55,7 @@ No test, lint, or typecheck package scripts exist.
 
 ## Content authoring
 
-- Add `.md` files under `content/<category>/`. Active post frontmatter requires `title`, `date`, `category`, and `topic`; optional fields include `description`, `tags`, `cover`, `draft`, `featured`. Choose one topic belonging to the selected category. Legacy archive posts do not require topics.
+- Add `.md` files under `content/<category>/`. Active post frontmatter requires `title`, `date`, `category`, and `topic`; optional fields include `description`, `tags`, `cover`, `draft`, `featured`. Choose one topic belonging to the selected category.
 - Read `docs/content-organization.md` for topic slugs and authoring examples. Run `node --test tests/topics.test.mjs` to validate metadata and topic visibility; route checks include topics and combined tag filtering.
 - The SQLite content database lives in `.data/content/contents.sqlite` (gitignored). Run `pnpm dev` or `pnpm build` to rebuild it.
 - 文章 cover 用于列表卡片和分享预览。首页专用封面在 pages/index.vue 配置，详情页的插图写在对应的正文段落。

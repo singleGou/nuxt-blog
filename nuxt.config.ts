@@ -29,7 +29,6 @@ export default defineNuxtConfig({
     '/fullstack': { redirect: { to: '/backend', statusCode: 301 } },
     '/fullstack/**': { redirect: { to: '/backend/**', statusCode: 301 } },
     '/thinking': { redirect: { to: '/', statusCode: 301 } },
-    '/recipes/tag/**': { redirect: { to: '/recipes', statusCode: 301 } },
   },
 
   content: {

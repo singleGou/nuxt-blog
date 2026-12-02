@@ -15,8 +15,6 @@ const pages = [
   ['/backend/topic/api-deployment', ['接口、认证与部署', 'Nuxt 3 全栈开发实战']],
   ['/backend/nuxt3-fullstack', ['Nuxt 3 全栈开发实战', '返回后端开发']],
   ['/search', ['搜索']],
-  ['/recipes', ['旧文归档', 'Carbonara']],
-  ['/recipes/pasta-carbonara', ['Carbonara', '旧文归档']],
 ]
 
 for (const [path, text] of pages) {
@@ -44,7 +42,6 @@ const redirects = [
   ['/fullstack', '/backend'],
   ['/fullstack/nuxt3-fullstack', '/backend/nuxt3-fullstack'],
   ['/fullstack/tag/nuxt', '/backend/tag/nuxt'],
-  ['/recipes/tag/' + encodeURIComponent('意面'), '/recipes'],
   ['/thinking', '/'],
 ]
 for (const [path, target] of redirects) {
