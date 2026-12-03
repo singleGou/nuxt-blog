@@ -23,7 +23,7 @@ const categoryImages = Object.fromEntries(CATEGORIES.map((category) => [category
 const featuredCovers: Partial<Record<string, string>> = {
   "/web-3d/web-3d-fundamentals": "/images/layered-danxia-hills.jpg",
   "/ai/intro-to-llms": "/images/snowy-peak-forest.webp",
-  "/frontend/vue3-composition-api": "/images/sunlit-tree-vines.webp",
+  "/frontend/typescript-best-practices": "/images/sunlit-tree-vines.webp",
 };
 
 function categoryName(slug: string) {
@@ -124,8 +124,8 @@ function hideOnError(event: Event) {
             :to="'/' + category.slug"
             class="group relative overflow-hidden rounded-2xl bg-forest-dark shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-photo"
           >
-            <div class="relative aspect-[16/9] min-h-44 lg:aspect-auto lg:h-[216px]">
-              <img :src="categoryImages[category.slug]" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" @error="hideOnError" />
+            <div class="relative aspect-[16/9] min-h-44 lg:aspect-[2/1]">
+              <img :src="categoryImages[category.slug]" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" :class="{ 'object-bottom': category.slug === 'backend', 'object-[50%_73%]': category.slug === 'ai' }" loading="lazy" @error="hideOnError" />
               <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/25 via-30% to-transparent to-60%" />
             </div>
             <div class="absolute inset-0 flex flex-col justify-end p-5">

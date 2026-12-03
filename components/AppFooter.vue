@@ -55,6 +55,9 @@ const year = new Date().getFullYear()
         <p class="text-sm text-stone-400 dark:text-stone-500">
           &copy; {{ year }} HYY Blog.
         </p>
+        <p class="text-sm text-stone-500 dark:text-stone-400">
+          本站原创摄影 © HYY，转载或商用请联系 <span class="select-all">huyuyiye@qq.com</span> 获取授权。
+        </p>
       </div>
     </div>
   </footer>

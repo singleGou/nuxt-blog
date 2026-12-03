@@ -22,14 +22,14 @@ export const CATEGORIES: Category[] = [
     name: "Web 3D",
     description: "Three.js、浏览器图形与可交互的三维作品",
     icon: "i-heroicons-cube-transparent",
-    cover: "/images/xiamen-waterfront.jpg",
+    cover: "/images/ice-cream-flowers.jpg",
   },
   {
     slug: "ai",
     name: "AI 应用开发",
     description: "大语言模型、智能体与 AI 产品的开发实践",
     icon: "i-heroicons-cpu-chip",
-    cover: "/images/snow-range-lakeshore.jpg",
+    cover: "/images/lake-at-dusk.jpg",
   },
   {
     slug: "backend",
