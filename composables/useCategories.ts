@@ -29,7 +29,7 @@ export const CATEGORIES: Category[] = [
     name: "AI 应用开发",
     description: "大语言模型、智能体与 AI 产品的开发实践",
     icon: "i-heroicons-cpu-chip",
-    cover: "/images/lake-at-dusk.jpg",
+    cover: "/images/swan-and-reflection.jpg",
   },
   {
     slug: "backend",
